@@ -23,6 +23,10 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUT_DIR")
     if not out_dir:
         raise SystemExit("MAKEFUN_OUTPUT_DIR or OUT_DIR must be set")
+    # Bounty gate: 1-159 chars, single line, pure ASCII; ties break to
+    # fewer bytes, so the guard also keeps the entry at its short length.
+    if not 1 <= len(ENTRY) <= 159 or "\n" in ENTRY or not ENTRY.isascii():
+        raise SystemExit("ENTRY must be 1-159 chars, one line, ASCII only")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
